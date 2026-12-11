@@ -34,32 +34,32 @@ Pick your client. Details for each are below the grid.
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td valign="top">
 <h3><img src="assets/logos/claude.svg" width="28" height="28" alt="">&nbsp; <a href="#claude-code">Claude Code</a></h3>
 <pre>claude plugin marketplace add anchorbrowser/anchor-mcp-plugin
 claude plugin install anchorbrowser@anchorbrowser</pre>
 </td>
-<td width="50%" valign="top">
+<td valign="top">
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/cursor-dark.svg"><img src="assets/logos/cursor.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#cursor">Cursor</a></h3>
 Install <b>Anchor Browser</b> from the Cursor marketplace, or add this repository as a plugin marketplace.
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td valign="top">
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logos/grok-dark.svg"><img src="assets/logos/grok.svg" width="28" height="28" alt=""></picture>&nbsp; <a href="#grok-build">Grok Build</a></h3>
 <pre>grok plugin install anchorbrowser --trust</pre>
 </td>
-<td width="50%" valign="top">
+<td valign="top">
 <h3><img src="assets/logos/antigravity.svg" width="28" height="28" alt="">&nbsp; <a href="#antigravity">Antigravity</a></h3>
 Install the <a href="antigravity/"><code>antigravity/</code></a> folder of this repo with <code>agy plugin install</code>. The full command is under <a href="#antigravity">Antigravity</a>.
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td valign="top">
 <h3><img src="assets/logos/openclaw.svg" width="28" height="28" alt="">&nbsp; <a href="#openclaw">OpenClaw</a></h3>
 <pre>openclaw plugins install clawhub:@anchorbrowser/anchorbrowser</pre>
 </td>
-<td width="50%" valign="top">
+<td valign="top">
 <h3>Any other MCP client</h3>
 Add <code>https://api.anchorbrowser.io/v1/mcp</code> as a streamable HTTP server and sign in when the client asks. See the <a href="https://docs.anchorbrowser.io/advanced/mcp">MCP docs</a>.
 </td>
