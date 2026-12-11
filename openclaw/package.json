@@ -1,6 +1,6 @@
 {
   "name": "@anchorbrowser/anchorbrowser",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cloud browsers for OpenClaw agents through Anchor Browser's hosted MCP server",
   "author": {
     "name": "Anchor Browser",
@@ -11,6 +11,7 @@
     "index.js",
     "openclaw.plugin.json",
     "assets",
+    "skills",
     "README.md",
     "LICENSE"
   ],

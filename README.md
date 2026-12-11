@@ -61,7 +61,7 @@ agy mcp add anchor-amazon https://api.anchorbrowser.io/v1/mcp/actions/amazon.com
 
 ## OpenClaw
 
-OpenClaw gets one plugin, `@anchorbrowser/anchorbrowser`, published on [ClawHub](https://clawhub.ai) from [`openclaw/`](openclaw/). It declares the `anchor` server (`https://api.anchorbrowser.io/v1/mcp`) under the name `anchorbrowser`:
+OpenClaw gets one plugin, `@anchorbrowser/anchorbrowser`, published on [ClawHub](https://clawhub.ai) from [`openclaw/`](openclaw/). It declares the `anchor` server (`https://api.anchorbrowser.io/v1/mcp`) under the name `anchorbrowser`, and bundles a skill that tells the agent which Anchor tool to pick:
 
 ```bash
 openclaw plugins install clawhub:@anchorbrowser/anchorbrowser

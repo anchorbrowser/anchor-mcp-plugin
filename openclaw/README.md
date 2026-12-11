@@ -42,14 +42,21 @@ Browser account; create one at [app.anchorbrowser.io](https://app.anchorbrowser.
 Browser sessions and agent steps are billed to that Anchor account. See
 [pricing](https://anchorbrowser.io/pricing).
 
+## Bundled skill
+
+The plugin ships one skill, `anchorbrowser`. It tells the agent which Anchor tool to use: a saved
+automation, a ready recipe for a known site, a plain-language web task, or a session of its own. It also
+covers proxies and captcha solving for sites that block automation, and sign-in through managed
+identities.
+
 ## Inspect the installation
 
 ```bash
 openclaw plugins inspect anchorbrowser --runtime --json
 ```
 
-The inspection should report the plugin as loaded, no hooks, and the
-`anchorbrowser` MCP server.
+The inspection should report the plugin as loaded, no hooks, the
+`anchorbrowser` MCP server and the `anchorbrowser` skill.
 
 ## License
 
