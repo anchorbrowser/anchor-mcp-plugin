@@ -55,8 +55,8 @@ identities.
 openclaw plugins inspect anchorbrowser --runtime --json
 ```
 
-The inspection should report the plugin as loaded, no hooks, the
-`anchorbrowser` MCP server and the `anchorbrowser` skill.
+The inspection should report the plugin as loaded, no hooks, and the
+`anchorbrowser` MCP server. `openclaw skills list` shows the `anchorbrowser` skill as ready.
 
 ## License
 
