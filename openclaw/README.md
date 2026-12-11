@@ -42,6 +42,13 @@ Browser account; create one at [app.anchorbrowser.io](https://app.anchorbrowser.
 Browser sessions and agent steps are billed to that Anchor account. See
 [pricing](https://anchorbrowser.io/pricing).
 
+## Bundled skill
+
+The plugin ships one skill, `anchorbrowser`. Its `SKILL.md` is a short router: it tells the agent how to
+look things up in the Anchor docs, then sends it to one file under `references/` for the job at hand
+(session configuration, a blocked run, logins, tasks, single-page extraction, the MCP tools, the SDKs).
+The skill is maintained in [anchorbrowser/skills](https://github.com/anchorbrowser/skills).
+
 ## Inspect the installation
 
 ```bash
@@ -49,7 +56,7 @@ openclaw plugins inspect anchorbrowser --runtime --json
 ```
 
 The inspection should report the plugin as loaded, no hooks, and the
-`anchorbrowser` MCP server.
+`anchorbrowser` MCP server. `openclaw skills list` shows the `anchorbrowser` skill as ready.
 
 ## License
 
