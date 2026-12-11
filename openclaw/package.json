@@ -1,0 +1,63 @@
+{
+  "name": "@anchorbrowser/anchorbrowser",
+  "version": "0.1.0",
+  "description": "Cloud browsers for OpenClaw agents through Anchor Browser's hosted MCP server",
+  "author": {
+    "name": "Anchor Browser",
+    "url": "https://anchorbrowser.io"
+  },
+  "type": "module",
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "openclaw": ">=2026.11.10"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "hostTargets": [
+      "openclaw"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.10",
+      "minGatewayVersion": "2026.11.10"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:@anchorbrowser/anchorbrowser",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.11.10"
+    },
+    "release": {
+      "publishToClawHub": true
+    },
+    "build": {
+      "openclawVersion": "2026.12.8",
+      "pluginSdkVersion": "2026.12.8"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anchorbrowser/anchor-mcp-plugin.git",
+    "directory": "openclaw"
+  },
+  "homepage": "https://docs.anchorbrowser.io/advanced/mcp",
+  "keywords": [
+    "openclaw",
+    "anchorbrowser",
+    "browser",
+    "automation",
+    "mcp"
+  ]
+}

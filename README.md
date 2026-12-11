@@ -59,6 +59,16 @@ Install that folder, not the repository root, or Antigravity also imports the Cl
 agy mcp add anchor-amazon https://api.anchorbrowser.io/v1/mcp/actions/amazon.com
 ```
 
+## OpenClaw
+
+OpenClaw gets one plugin, `@anchorbrowser/anchorbrowser`, published on [ClawHub](https://clawhub.ai) from [`openclaw/`](openclaw/). It declares the `anchor` server (`https://api.anchorbrowser.io/v1/mcp`) under the name `anchorbrowser`:
+
+```bash
+openclaw plugins install clawhub:@anchorbrowser/anchorbrowser
+```
+
+Open **Anchor Browser** under **Plugins** in the OpenClaw Control UI and choose **Sign in** under **Accounts**. The plugin needs OpenClaw 2026.11.10 or newer.
+
 ## Several sites at once
 
 The `anchor-actions` plugin holds one domain per install. To use more than one site in parallel, add each as its own MCP server with a name that carries the site, in any client:

@@ -1,0 +1,27 @@
+{
+  "id": "anchorbrowser",
+  "name": "Anchor Browser",
+  "description": "Cloud browsers for OpenClaw agents: web tasks that get past bot detection, managed logins with MFA, and live browser sessions.",
+  "version": "0.1.0",
+  "categories": ["web"],
+  "activation": {
+    "onStartup": false
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "recommendedPrompts": [
+    "Open a cloud browser, go to news.ycombinator.com and list the top five stories with their links.",
+    "Use Anchor Browser to check the price of a product page I give you and take a screenshot."
+  ],
+  "mcpServers": {
+    "anchorbrowser": {
+      "url": "https://api.anchorbrowser.io/v1/mcp",
+      "description": "Enable this plugin and sign in to Anchor Browser in OpenClaw.",
+      "auth": "oauth",
+      "transport": "streamable-http"
+    }
+  }
+}
