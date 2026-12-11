@@ -51,7 +51,7 @@ Install <b>Anchor Browser</b> from the Cursor marketplace, or add this repositor
 </td>
 <td width="50%" valign="top">
 <h3><img src="assets/logos/antigravity.svg" width="28" height="28" alt="">&nbsp; <a href="#antigravity">Antigravity</a></h3>
-<pre>agy plugin install https://github.com/anchorbrowser/anchor-mcp-plugin/tree/main/antigravity</pre>
+Install the <a href="antigravity/"><code>antigravity/</code></a> folder of this repo with <code>agy plugin install</code>. The full command is under <a href="#antigravity">Antigravity</a>.
 </td>
 </tr>
 <tr>
