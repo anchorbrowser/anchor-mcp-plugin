@@ -44,10 +44,9 @@ Browser sessions and agent steps are billed to that Anchor account. See
 
 ## Bundled skill
 
-The plugin ships one skill, `anchorbrowser`. It tells the agent which Anchor tool to use: a saved
-automation, a ready recipe for a known site, a plain-language web task, or a session of its own. It also
-covers proxies and captcha solving for sites that block automation, and sign-in through managed
-identities.
+The plugin ships one skill, `anchorbrowser-mcp`. It tells the agent which Anchor tool to use (a saved
+automation, a ready action for a known site, a plain-language web task), how to configure a session for
+a site that blocks automation or needs a login, and to end every session it opens.
 
 ## Inspect the installation
 
@@ -56,7 +55,7 @@ openclaw plugins inspect anchorbrowser --runtime --json
 ```
 
 The inspection should report the plugin as loaded, no hooks, and the
-`anchorbrowser` MCP server. `openclaw skills list` shows the `anchorbrowser` skill as ready.
+`anchorbrowser` MCP server. `openclaw skills list` shows the `anchorbrowser-mcp` skill as ready.
 
 ## License
 
