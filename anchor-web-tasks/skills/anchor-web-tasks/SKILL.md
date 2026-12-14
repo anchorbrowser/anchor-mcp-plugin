@@ -15,12 +15,18 @@ Anchor runs a browser in the cloud and carries out a task you describe in plain 
 
 Use your own knowledge or a plain fetch when the task does not need a browser.
 
+## Look for a verified action first
+
+For a goal on a well-known site, call `find_actions` with the site and a few words about the goal. A verified action replays recorded steps with no AI steps, so it is fast and gives the same run for the same input. Run it with `run_action`, passing the action's name and the input its schema asks for. It returns the output and the id of the session it ran in.
+
+If nothing fits, do not try other spellings. Use `perform_web_task`.
+
 ## How to run a task
 
 1. Call `perform_web_task` with the goal. Say which site to start on, what to do there and what to return. Ask for a structure when you need one.
 2. A long task returns before it finishes. Call `get_web_task_status` until it reports a result or an error.
 3. Read the result. If the task reports an error, tell the user what the task reported. Do not report success.
-4. Call `end_session` when you are done with the session a task used. `get_session` shows whether it is still running.
+4. Call `end_session` when you are done with the session a task or an action used. `get_session` shows whether it is still running.
 
 Write the goal the way you would brief a person: one clear outcome, the starting address, and the fields you want back.
 
