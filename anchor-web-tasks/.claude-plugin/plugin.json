@@ -8,6 +8,9 @@
     "email": "support@anchorbrowser.io"
   },
   "privacyPolicyUrl": "https://anchorbrowser.io/privacy-policy",
+  "termsOfServiceUrl": "https://anchorbrowser.io/terms",
+  "supportUrl": "mailto:support@anchorbrowser.io",
+  "documentationUrl": "https://docs.anchorbrowser.io/advanced/mcp",
   "homepage": "https://docs.anchorbrowser.io/advanced/mcp",
   "repository": "https://github.com/anchorbrowser/anchor-mcp-plugin",
   "license": "MIT",
