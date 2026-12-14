@@ -1,0 +1,15 @@
+{
+  "name": "anchor-web-tasks",
+  "displayName": "Anchor Browser",
+  "version": "1.0.0",
+  "description": "Run a task on a website in a cloud browser: Claude describes the goal, Anchor opens a fresh browser, does the steps and returns the result.",
+  "author": {
+    "name": "Anchor Browser",
+    "email": "support@anchorbrowser.io"
+  },
+  "privacyPolicyUrl": "https://anchorbrowser.io/privacy-policy",
+  "homepage": "https://docs.anchorbrowser.io/advanced/mcp",
+  "repository": "https://github.com/anchorbrowser/anchor-mcp-plugin",
+  "license": "MIT",
+  "keywords": ["browser", "automation", "web", "research", "mcp"]
+}
