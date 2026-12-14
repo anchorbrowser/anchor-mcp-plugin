@@ -32,8 +32,8 @@ Write the goal the way you would brief a person: one clear outcome, the starting
 
 ## Limits
 
-- Tasks run signed out. Do not ask the user for sign-in details, and do not put any in a task.
-- If a site refuses the visit or asks for a sign-in, stop and tell the user. Do not look for a way around it.
+- Tasks run without any user account on the site. Do not ask the user for account details, and do not put any in a task.
+- If a site refuses the visit or asks for an account, stop and tell the user. Do not look for a way around it.
 - A task acts on a live site. Before a task that submits a form, places an order or changes anything, confirm with the user.
 - If a site limits how often it can be called, wait before trying again.
 

@@ -2,7 +2,7 @@
 
 Give Claude a cloud browser for one job at a time. You describe a task on a website, Anchor opens a new browser in its cloud, carries out the steps and returns the result. For sites Anchor already knows, Claude can run a verified action instead: recorded steps with no AI in the loop, so the same input gives the same run. Nothing is installed and nothing runs on your machine.
 
-This plugin connects one hosted MCP server, `https://api.anchorbrowser.io/v1/mcp/tasks`, and adds one skill that tells Claude when and how to use it. You sign in with your Anchor account the first time a tool runs. There is no API key to paste.
+This plugin connects one hosted MCP server, `https://api.anchorbrowser.io/v1/mcp/tasks`, and adds one skill that tells Claude when and how to use it. You connect your Anchor account the first time a tool runs. There is no API key to paste.
 
 ## Install
 
@@ -23,7 +23,7 @@ This plugin connects one hosted MCP server, `https://api.anchorbrowser.io/v1/mcp
 | `search_docs` | Searches the Anchor documentation |
 | `read_doc` | Returns one documentation page |
 
-Every task and every action starts in a browser that the server opened for it. The server has no tool that attaches to an existing browser, a saved sign-in or a network setting.
+Every task and every action starts in a browser that the server opened for it. The server has no tool that attaches to an existing browser, a saved account or a network setting.
 
 ## Example
 
@@ -38,7 +38,7 @@ Use Anchor to open https://books.toscrape.com and return the title and price of 
 - Results, and a recording of the session, are stored in your Anchor account. The session's browser is destroyed when it ends.
 - The plugin reads no files and no environment variables on your machine.
 
-Browser time and task steps are billed to the Anchor account you sign in with. See [pricing](https://anchorbrowser.io/pricing).
+Browser time and task steps are billed to the Anchor account you connect. See [pricing](https://anchorbrowser.io/pricing).
 
 ## Support
 
