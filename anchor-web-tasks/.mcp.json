@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "anchor": {
+    "anchor-web-tasks": {
       "type": "http",
       "url": "https://api.anchorbrowser.io/v1/mcp/tasks"
     }
