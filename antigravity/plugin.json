@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "anchorbrowser",
   "displayName": "Anchor Browser",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cloud browsers for agents: run web tasks, call verified site actions, manage logins with MFA, and control a live browser step by step.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
@@ -14,7 +14,7 @@
     "name": "Anchor Browser",
     "url": "https://anchorbrowser.io"
   },
-  "homepage": "https://docs.anchorbrowser.io/advanced/mcp",
+  "homepage": "https://docs.anchorbrowser.io/integrations/coding-agents/antigravity",
   "repository": "https://github.com/anchorbrowser/anchor-mcp-plugin",
   "license": "MIT",
   "keywords": ["browser", "automation", "web", "authentication", "playwright", "mcp"]

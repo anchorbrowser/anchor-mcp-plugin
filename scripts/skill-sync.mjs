@@ -10,7 +10,10 @@ export const SKILL_LOCK_PATH = "skill.lock.json";
 export const SKILL_DIR = path.join("openclaw", "skills", "anchorbrowser");
 export const SKILL_FILE = "SKILL.md";
 
-export const DERIVED_SKILL_TARGETS = [];
+// Antigravity loads skills from <plugin>/skills/<name>/SKILL.md, so it gets a copy of the OpenClaw one.
+export const DERIVED_SKILL_TARGETS = [
+  { dir: path.join("antigravity", "skills", "anchorbrowser"), name: "anchorbrowser" },
+];
 
 function normalize(content) {
   return content.replace(/\r\n/g, "\n");

@@ -11,7 +11,7 @@
         "execute_action_index": { "eager": true }
       }
     },
-    "anchor-browser": {
+    "browser": {
       "serverUrl": "https://api.anchorbrowser.io/v1/mcp/browser",
       "tools": {
         "anchor_navigate": { "eager": true },
@@ -21,7 +21,7 @@
         "anchor_take_screenshot": { "eager": true }
       }
     },
-    "anchor-actions": {
+    "actions": {
       "serverUrl": "https://api.anchorbrowser.io/v1/mcp/actions",
       "tools": {
         "find_actions": { "eager": true },
