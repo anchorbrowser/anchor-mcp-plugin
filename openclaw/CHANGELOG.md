@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The homepage, privacy policy and terms of use links move from `openclaw.plugin.json` to `.codex-plugin/plugin.json`. ClawHub reads the listing links from either file. OpenClaw releases up to 2026.12.21-beta.3 do not accept these fields in the plugin manifest, so the ClawHub validator reported a warning.
+
 ## 0.2.1
 
 - The manifest names the homepage, the privacy policy and the terms of use, so the ClawHub listing links to them.
