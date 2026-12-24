@@ -72,7 +72,7 @@ done, or call `end_session` yourself.
 
 - Each browser session runs in its own virtual machine. Anchor destroys that machine when the session ends.
 - Managed identities are logins that Anchor holds. Anchor signs in, handles MFA and keeps the credentials in its vault. No tool returns them to the agent.
-- `create_identity` and the dynamic sign-in tools accept credentials or codes that a person gives in the conversation. A sign-in link from `create_reauth_link` keeps the password out of the conversation.
+- `create_identity` and the dynamic sign-in tools accept credentials or codes that a person gives in the conversation. A sign-in link from `create_identity_link` (new login) or `create_reauth_link` (existing identity) keeps the password out of the conversation.
 - OpenClaw holds the OAuth credential for the MCP server. The plugin holds nothing.
 - The [data retention](https://docs.anchorbrowser.io/security/data-retention) page lists what Anchor keeps after a session and for how long. [Zero Data Retention mode](https://docs.anchorbrowser.io/security/zdr-mode), available on request on the Enterprise plan, turns off video and log recordings.
 - Anchor has SOC 2 Type II compliance and ISO 27001 certification, and is HIPAA and GDPR compliant. See [Trust & Security](https://docs.anchorbrowser.io/security).
