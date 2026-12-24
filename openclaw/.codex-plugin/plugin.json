@@ -1,0 +1,11 @@
+{
+  "name": "anchorbrowser",
+  "version": "0.2.2",
+  "description": "Cloud browsers for OpenClaw agents through Anchor Browser's hosted MCP server",
+  "interface": {
+    "displayName": "Anchor Browser",
+    "websiteURL": "https://anchorbrowser.io/",
+    "privacyPolicyURL": "https://anchorbrowser.io/privacy-policy",
+    "termsOfServiceURL": "https://anchorbrowser.io/terms"
+  }
+}

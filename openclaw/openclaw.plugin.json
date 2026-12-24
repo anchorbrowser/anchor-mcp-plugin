@@ -1,11 +1,8 @@
 {
   "id": "anchorbrowser",
   "name": "Anchor Browser",
-  "homepage": "https://anchorbrowser.io/",
-  "privacyPolicyUrl": "https://anchorbrowser.io/privacy-policy",
-  "termsOfServiceUrl": "https://anchorbrowser.io/terms",
   "description": "Cloud browsers for OpenClaw agents: web tasks that get past bot detection, managed logins with MFA, and live browser sessions.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "categories": [
     "web"
   ],
