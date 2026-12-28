@@ -1,49 +1,48 @@
-# Anchor Browser web tasks
+# Anchor Browser Run Diagnostics
 
-Give Claude a cloud browser for one job at a time. You describe a task on a website, Anchor opens a new browser in its cloud, carries out the steps and returns the result. For sites Anchor already knows, Claude can run a verified action instead: recorded steps with no AI in the loop, so the same input gives the same run. Nothing is installed and nothing runs on your machine.
+An Anchor workflow can finish with `COMPLETED` and still return an error. Paste a redacted result into Claude to see whether the task succeeded, what ended the session and which field to check next. Compare batches to see how a change affected reliability, duration and credits per successful result.
 
-This plugin connects one hosted MCP server, `https://api.anchorbrowser.io/v1/mcp/tasks`, and adds one skill that tells Claude when and how to use it. You connect your Anchor account the first time a tool runs. There is no API key to paste.
+Version 2 replaces the web task runner with two analysis skills. It works from the records you provide in chat. It has no connector, hooks or executable scripts. It cannot open websites, retrieve sessions, change settings or rerun tasks.
 
-## Install
+## Diagnose a run
 
-```text
-/plugin install anchor-web-tasks --marketplace anchorbrowser/anchor-mcp-plugin
-```
-
-## Tools
-
-| Tool | What it does |
-| --- | --- |
-| `find_actions` | Finds verified actions for a site or a goal |
-| `run_action` | Runs one verified action in a new cloud browser, with no AI steps |
-| `perform_web_task` | Runs a task you describe in plain language in a new cloud browser |
-| `get_web_task_status` | Returns the state and result of a task that is still running |
-| `get_session` | Shows the browser session a task used |
-| `end_session` | Ends that session |
-| `search_docs` | Searches the Anchor documentation |
-| `read_doc` | Returns one documentation page |
-
-Every task and every action starts in a browser that the server opened for it. The server has no tool that attaches to an existing browser, a saved account or a network setting.
-
-## Example
+In Claude Code, try this example with sample data.
 
 ```text
-Use Anchor to open https://books.toscrape.com and return the title and price of the first three books.
+/anchor-web-tasks:diagnose I expected three titles. Did this run deliver them?
+{"data":{"status":"COMPLETED","result":{"success":false,"error":"Step limit reached"}}}
 ```
 
-## What data it sends
+The workflow finished, but the task failed at its step limit. This result does not say why the steps ran out. The next useful evidence is a redacted summary of the last completed step.
 
-- The task text you or Claude write, and any address in it, go to `api.anchorbrowser.io`.
-- The browser Anchor starts for the task visits the sites the task names. Those sites see a visit from Anchor's cloud, not from your machine.
-- Results, and a recording of the session, are stored in your Anchor account. The session's browser is destroyed when it ends.
-- The plugin reads no files and no environment variables on your machine.
+## Compare configurations
 
-Browser time and task steps are billed to the Anchor account you connect. See [pricing](https://anchorbrowser.io/pricing).
+Give each attempt a short alias. These sample rows use one session per attempt on the same workload. Each success means the expected output was present.
 
-## Support
+```text
+/anchor-web-tasks:compare Did B reduce the credits spent per successful result?
+group,attempt,outcome,duration_ms,credits_used
+A,A1,success,4000,0.08
+A,A2,failure,6000,0.04
+B,B1,success,5000,0.09
+B,B2,success,7000,0.09
+```
 
-- Docs: https://docs.anchorbrowser.io/advanced/mcp
-- Privacy policy: https://anchorbrowser.io/privacy-policy
-- Email: support@anchorbrowser.io
+A spent 0.12 credits for one success. B spent 0.18 for two, or 0.09 per success. B used 25% fewer credits per success in these four runs, even though its median task duration rose from 5 to 6 seconds. Two attempts per group are too few to establish a trend.
 
-The full Anchor plugin, with every tool of the main server, is in [`anchor/`](../anchor/).
+## Prepare your data
+
+Use only the fields relevant to your question. For example, include the expected output, task status, error category, session exit reason or usage totals. Replace run and session IDs with consistent aliases. Remove account details, tokens, cookies, links, page content and personal data before sharing. Never paste a full session response or recording.
+
+Claude processes what you share according to your Claude workspace settings. This plugin sends nothing to Anchor or other services and requires no Anchor sign-in. Analyzing supplied results uses no Anchor browser credits.
+
+## Install in Claude Code
+
+```sh
+claude plugin marketplace add anchorbrowser/anchor-mcp-plugin
+claude plugin install anchor-web-tasks@anchorbrowser
+```
+
+The package keeps its original install name, `anchor-web-tasks`. Start a new Claude Code session after installation.
+
+[Task status](https://docs.anchorbrowser.io/agentic-browser-control/async-perform-web-task) · [Webhook events](https://docs.anchorbrowser.io/webhooks/events) · [Session limits](https://docs.anchorbrowser.io/advanced/session-timeout) · [Privacy](https://anchorbrowser.io/privacy-policy) · [Support](mailto:support@anchorbrowser.io)

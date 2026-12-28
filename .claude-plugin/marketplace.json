@@ -29,9 +29,9 @@
     },
     {
       "name": "anchor-web-tasks",
-      "displayName": "Anchor Browser: Web Tasks",
+      "displayName": "Anchor Browser Run Diagnostics",
       "source": "./anchor-web-tasks",
-      "description": "Run a task on a website in a new cloud browser and get the result back."
+      "description": "Diagnose failed Anchor Browser tasks and compare success rates, duration and credits across configurations using redacted run data you provide."
     }
   ]
 }
