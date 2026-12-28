@@ -29,9 +29,9 @@
     },
     {
       "name": "anchor-web-tasks",
-      "displayName": "Anchor Browser: Web Tasks",
+      "displayName": "Anchor Browser Web Research",
       "source": "./anchor-web-tasks",
-      "description": "Run a task on a website in a new cloud browser and get the result back."
+      "description": "Read public pages rendered with JavaScript, find exact phrases and check the visible layout. Compare prices or limits with links and short quotes."
     }
   ]
 }
