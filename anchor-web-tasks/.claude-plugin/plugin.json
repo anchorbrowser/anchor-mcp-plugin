@@ -1,7 +1,7 @@
 {
   "name": "anchor-web-tasks",
   "displayName": "Anchor Browser Run Diagnostics",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Diagnose failed Anchor Browser tasks and compare success rates, duration and credits across configurations using redacted run data you provide.",
   "author": {
     "name": "Anchor Browser",

@@ -2,6 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+if grep -Eiw 'install|npm|pnpm|npx|curl|wget' anchor-web-tasks/README.md; then
+  echo "Keep setup commands outside the directory package." >&2
+  exit 1
+fi
+
 claude plugin validate .claude-plugin/marketplace.json --strict
 claude plugin validate anchor-web-tasks --strict --profile directory --json | jq -e '
   .success and

@@ -6,10 +6,10 @@ Version 2 replaces the web task runner with two analysis skills. It works from t
 
 ## Diagnose a run
 
-In Claude Code, try this example with sample data.
+Try this sample with the **diagnose** skill.
 
 ```text
-/anchor-web-tasks:diagnose I expected three titles. Did this run deliver them?
+Diagnose this Anchor Browser result. I expected three titles. Did the run deliver them?
 {"data":{"status":"COMPLETED","result":{"success":false,"error":"Step limit reached"}}}
 ```
 
@@ -17,11 +17,12 @@ The workflow finished, but the task failed at its step limit. This result does n
 
 ## Compare configurations
 
-Give each attempt a short alias. These sample rows use one session per attempt on the same workload. Each success means the expected output was present.
+For the **compare** skill, give each attempt a short alias. These sample rows use one session per attempt on the same workload. Each success means the expected output was present.
 
 ```text
-/anchor-web-tasks:compare Did B reduce the credits spent per successful result?
-group,attempt,outcome,duration_ms,credits_used
+Compare these Anchor Browser runs on the same workload. Each attempt used one session.
+Did B reduce credits per success? How did median task duration change?
+group,attempt,outcome,task_duration_ms,credits_used
 A,A1,success,4000,0.08
 A,A2,failure,6000,0.04
 B,B1,success,5000,0.09
@@ -35,14 +36,5 @@ A spent 0.12 credits for one success. B spent 0.18 for two, or 0.09 per success.
 Use only the fields relevant to your question. For example, include the expected output, task status, error category, session exit reason or usage totals. Replace run and session IDs with consistent aliases. Remove account details, tokens, cookies, links, page content and personal data before sharing. Never paste a full session response or recording.
 
 Claude processes what you share according to your Claude workspace settings. This plugin sends nothing to Anchor or other services and requires no Anchor sign-in. Analyzing supplied results uses no Anchor browser credits.
-
-## Install in Claude Code
-
-```sh
-claude plugin marketplace add anchorbrowser/anchor-mcp-plugin
-claude plugin install anchor-web-tasks@anchorbrowser
-```
-
-The package keeps its original install name, `anchor-web-tasks`. Start a new Claude Code session after installation.
 
 [Task status](https://docs.anchorbrowser.io/agentic-browser-control/async-perform-web-task) · [Webhook events](https://docs.anchorbrowser.io/webhooks/events) · [Session limits](https://docs.anchorbrowser.io/advanced/session-timeout) · [Privacy](https://anchorbrowser.io/privacy-policy) · [Support](mailto:support@anchorbrowser.io)
