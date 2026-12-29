@@ -1,49 +1,28 @@
-# Anchor Browser web tasks
+# Anchor Browser Web Research
 
-Give Claude a cloud browser for one job at a time. You describe a task on a website, Anchor opens a new browser in its cloud, carries out the steps and returns the result. For sites Anchor already knows, Claude can run a verified action instead: recorded steps with no AI in the loop, so the same input gives the same run. Nothing is installed and nothing runs on your machine.
+Give Claude a public HTTPS link and a question. Anchor renders the page in a cloud browser so Claude can read content that appears after JavaScript runs, quote the relevant passage and link back to its source.
 
-This plugin connects one hosted MCP server, `https://api.anchorbrowser.io/v1/mcp/tasks`, and adds one skill that tells Claude when and how to use it. You connect your Anchor account the first time a tool runs. There is no API key to paste.
+## Try it
 
-## Install
+- **Compare plans.** Give Claude two pricing URLs and ask which plans support 25 concurrent sessions. Ask for the price, billing period and a short quote for each limit. If a page only shows annual rates, Claude should label them that way.
+- **Check a technical claim.** Ask Claude to find “Retry-After” on https://www.rfc-editor.org/rfc/rfc9110.html and quote the section that defines its two formats.
+- **Check the layout.** Ask Claude to capture https://anchorbrowser.io/pricing and identify which plan names and limits are visible in the screenshot. A plan can appear in the page text outside the visible area.
 
-```text
-/plugin install anchor-web-tasks --marketplace anchorbrowser/anchor-mcp-plugin
-```
+## How it works
 
-## Tools
+The research skill uses two read-only tools on Anchor's hosted MCP server at `https://api.anchorbrowser.io/v1/mcp/research`.
 
-| Tool | What it does |
+| Tool | What you get |
 | --- | --- |
-| `find_actions` | Finds verified actions for a site or a goal |
-| `run_action` | Runs one verified action in a new cloud browser, with no AI steps |
-| `perform_web_task` | Runs a task you describe in plain language in a new cloud browser |
-| `get_web_task_status` | Returns the state and result of a task that is still running |
-| `get_session` | Shows the browser session a task used |
-| `end_session` | Ends that session |
-| `search_docs` | Searches the Anchor documentation |
-| `read_doc` | Returns one documentation page |
+| `read_page` | Up to 12,000 characters of rendered Markdown, its URL and character offset, and a continuation offset when more text is available. An optional screenshot shows the browser viewport. |
+| `find_on_page` | Passages around the first 12 literal, case-insensitive matches on a single page, with positions in the text. |
 
-Every task and every action starts in a browser that the server opened for it. The server has no tool that attaches to an existing browser, a saved account or a network setting.
+Each call loads the page again. Prices, content and positions can change between calls. The plugin has no search index, browser controls, saved logins or access to your browsing history. It cannot interact with a form or open an authenticated page on your behalf.
 
-## Example
+## Account, data and cost
 
-```text
-Use Anchor to open https://books.toscrape.com and return the title and price of the first three books.
-```
+Connect your [Anchor Browser account](https://app.anchorbrowser.io) through OAuth. [Anchor usage charges](https://anchorbrowser.io/pricing) apply to page loads, including repeat reads.
 
-## What data it sends
+Claude sends Anchor the URL and any search text, offset or screenshot option the tool needs. Anchor's cloud browser visits the page, and Claude receives the requested text and any screenshot. Use public links only. Keep credentials, private links and sensitive search terms out of requests.
 
-- The task text you or Claude write, and any address in it, go to `api.anchorbrowser.io`.
-- The browser Anchor starts for the task visits the sites the task names. Those sites see a visit from Anchor's cloud, not from your machine.
-- Results, and a recording of the session, are stored in your Anchor account. The session's browser is destroyed when it ends.
-- The plugin reads no files and no environment variables on your machine.
-
-Browser time and task steps are billed to the Anchor account you connect. See [pricing](https://anchorbrowser.io/pricing).
-
-## Support
-
-- Docs: https://docs.anchorbrowser.io/advanced/mcp
-- Privacy policy: https://anchorbrowser.io/privacy-policy
-- Email: support@anchorbrowser.io
-
-The full Anchor plugin, with every tool of the main server, is in [`anchor/`](../anchor/).
+[Documentation](https://docs.anchorbrowser.io/advanced/mcp) · [Privacy policy](https://anchorbrowser.io/privacy-policy) · [Terms](https://anchorbrowser.io/terms) · [Support](mailto:support@anchorbrowser.io)
